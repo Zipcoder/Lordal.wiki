@@ -1,6 +1,8 @@
 There are two types of api endpoints. Learner and Staff. To hit a staff endpoint, you must be authenticated as a staff member. You can do this either by generating an api token on the api's page, or by signing in with a ZipCode Wilmington Google account. (This is checked by checking that the principal account signing in is an @zipcodewilmington account. This means that redirected mail accounts should not be able to authenticate)
 
-To hit a student endpoint, you must be authenticated using a github account that is present in the students table. There isn't privileged information that a student endpoint has that a staff account cannot access, but these endpoints are sectioned off as they rely on the user in the Auth guard to be connected to a student. This means that staff accessing these routes will likely experience null pointer errors, so the API will deny the request before that happens. 
+To hit a student endpoint, you must be authenticated using a github account that is present in the students table. There isn't privileged information that a student endpoint has that a staff account cannot access, but these endpoints are sectioned off as they rely on the user in the Auth guard to be connected to a student. This means that staff accessing these routes will likely experience null pointer errors, so the API will deny the request before that happens.
+
+Once you create a route you should be able to see it after running the command `php artisan route:list`
 
 To create a new route, go to `/routes/api.php` and add a line to the appropriate section. For a staff route, add a route to the group that has the auth.staff guard.
 
