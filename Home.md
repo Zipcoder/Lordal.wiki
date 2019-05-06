@@ -3,6 +3,7 @@ Welcome to the Lordal wiki!
 This Wiki will explain how to create new features and go over some of the reasons behind design decisions in the student portal. 
 
 This document won't go over everything in the Laravel and Vue ecosystem, but should go over enough to make sure you are familiar enough with the code base to get started updating current features. If you are looking to create new features or implement technology that hasn't been integrated yet you should check out the documentation below
+
 https://laravel.com/docs/5.7
 
 https://vuejs.org/v2/guide/
