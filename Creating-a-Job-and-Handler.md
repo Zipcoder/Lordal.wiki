@@ -21,11 +21,12 @@ public $payload;
  */
 public static function dispatch()
 {
-    return new PendingRawDispatch(new static(...func_get_args()));
+    return (new PendingRawDispatch(new static(...func_get_args())))
+        ->onConnection(\Config::get('queue.no_handle'));
 }
 ```
 
-This will force the api to dispatch raw data rather than php encoded data meaning you can read the data in other handlers written in PHP, GO, Java, Python, etc. You just need to add relevant data to the `$payload` variable and the data will be placed in your job queue. 
+This will force the api to dispatch raw data rather than php encoded data meaning you can read the data in other handlers written in PHP, GO, Java, Python, etc. You just need to add relevant data to the `$payload` variable and the data will be placed in your job queue. This also marks the connection to go to the queue with no handler. The default queue where other jobs will go will be handled by Laravel's Job Runner
 
 ```PHP
     public function __construct(Student $student)
